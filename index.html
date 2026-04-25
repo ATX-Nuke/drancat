@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reztnutღ𝑅𝑒𝑧𝑡ღ</title>
+    <meta property="og:title" content="Reztnutღ𝑅𝑒𝑧𝑡ღ">
+    <meta property="og:description" content="Python Developer | 14y">
+    <meta property="og:image" content="https://i.pinimg.com/736x/a4/06/37/a4063776ed2ebc3a4cbd52ad5af0f18c.jpg">
+    <meta name="theme-color" content="#000000">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Consolas', 'Segoe UI', monospace;
+        }
+
+        body {
+            background-color: #000000;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            transition: background-image 0.8s ease-in-out;
+        }
+
+        #bgm { display: none; }
+
+        #intro-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .enter-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 60px;
+            cursor: pointer;
+            transition: transform 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 20px #ffffff;
+        }
+
+        #profile-screen {
+            display: none;
+            opacity: 0;
+            width: 100%;
+            padding: 20px;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .profile-card {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            width: 95%;
+            max-width: 700px; 
+            aspect-ratio: 1.1 / 1; 
+            border-radius: 24px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .profile-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.2);
+        }
+
+        .card-header-gif {
+            width: 100%;
+            height: 180px;
+            background-image: url('https://i.pinimg.com/originals/0b/5c/dd/0b5cddb5352ae325e8bcbd8ae8d448f9.gif');
+            background-size: cover;
+            background-position: center;
+            border-radius: 24px 24px 0 0;
+            opacity: 0.8;
+        }
+
+        .card-body { display: flex; flex: 1; flex-direction: row; }
+
+        .card-left {
+            width: 180px;
+            background: rgba(15, 15, 15, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 10px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-main {
+            flex: 1;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .card-right-player {
+            width: 200px;
+            background: rgba(15, 15, 15, 0.5);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0 0 24px 0;
+        }
+
+        .avatar-wrapper { position: relative; }
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 20px;
+            border: 2px solid #ffffff;
+            object-fit: cover;
+        }
+
+        .sticky-note {
+            background: #ffffff;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            transform: rotate(-2deg);
+        }
+
+        .sub-box {
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .vinyl-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background: repeating-radial-gradient(#111, #111 2px, #222 3px, #111 4px);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,1);
+        }
+
+        .vinyl-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            animation: rotate 5s linear infinite;
+            animation-play-state: paused;
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .song-name { font-size: 11px; text-align: center; color: #fff; margin-bottom: 15px; letter-spacing: 1px; font-weight: bold; }
+        
+        .player-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 15px;
+        }
+
+        .play-btn { cursor: pointer; font-size: 24px; color: #fff; }
+
+        .playback-bar {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            cursor: pointer;
+            position: relative;
+        }
+        .progress { width: 0%; height: 100%; background: #ffffff; border-radius: 2px; }
+
+        .volume-box {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        .volume-box input {
+            flex: 1;
+            accent-color: #ffffff;
+            height: 3px;
+            cursor: pointer;
+        }
+
+        .name { font-size: 24px; font-weight: 800; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.4); }
+        
+        .bio { font-size: 14px; color: #ccc; font-style: italic; margin: 20px 0; padding-left: 12px; border-left: 3px solid #ffffff; line-height: 1.6; }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .info-item { background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .info-label { font-size: 10px; color: #ffffff; display: block; margin-bottom: 4px; text-transform: uppercase; opacity: 0.7; }
+        .info-value { font-size: 13px; font-weight: bold; color: #fff; }
+
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .social-btn:hover {
+            background: #ffffff;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 750px) {
+            .card-body { flex-direction: column; }
+            .card-left, .card-right-player, .card-main { width: 100%; border: none; }
+            .profile-card { aspect-ratio: auto; min-height: 80vh; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgm" loop>
+        <source src="https://files.catbox.moe/lwnupd.mp3">
+    </audio>
+
+    <div id="intro-screen">
+        <button class="enter-btn" id="enter-btn">🎀</button>
+    </div>
+
+    <div id="profile-screen">
+        <div class="profile-card">
+            <div class="card-header-gif"></div>
+            <div class="card-body">
+                <div class="card-left">
+                    <div class="avatar-wrapper">
+                        <img src="https://i.pinimg.com/736x/a4/06/37/a4063776ed2ebc3a4cbd52ad5af0f18c.jpg" alt="Avatar" class="avatar">
+                    </div>
+                    <div class="sticky-note">Stay With me</div>
+                    <div class="sub-box">Iam Not Femboys</div>
+                </div>
+
+                <div class="card-main">
+                    <div class="name-section">
+                        <h1 class="name">drancat</h1>
+                    </div>
+                    <div class="bio">
+                        "Hold It On"
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item"><span class="info-label">Age</span><span class="info-value">14y</span></div>
+                        <div class="info-item"><span class="info-label">Code</span><span class="info-value">Python</span></div>
+                        <div class="info-item"><span class="info-label">Gaming</span><span class="info-value">Roblox, Valorant</span></div>
+                        <div class="info-item"><span class="info-label">Status</span><span class="info-value">Gaming...</span></div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://discord.gg/Knontop" class="social-btn">💬 Discord</a>
+                        <a href="https://www.instagram.com/lyx7nn" class="social-btn">📷 Instagram</a>
+                        <a href="https://discord.com/oauth2/authorize?client_id=1494979040245710968&permissions=8&integration_type=0&scope=bot" class="social-btn">🤖 Bot</a>
+                    </div>
+                </div>
+
+                <div class="card-right-player">
+                    <div class="vinyl-container">
+                        <img src="https://i.pinimg.com/736x/a4/06/37/a4063776ed2ebc3a4cbd52ad5af0f18c.jpg" class="vinyl-img" id="vinyl" alt="Disc">
+                    </div>
+                    <div class="song-name">Stay With Me</div>
+                    <div class="player-controls">
+                        <div class="play-btn" id="play-pause">⏸️</div>
+                        <div class="playback-bar" id="bar-container">
+                            <div class="progress" id="progress-line"></div>
+                        </div>
+                        <div class="volume-box">
+                            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const enterBtn = document.getElementById('enter-btn');
+        const introScreen = document.getElementById('intro-screen');
+        const profileScreen = document.getElementById('profile-screen');
+        const volumeSlider = document.getElementById('volume-slider');
+        const bgm = document.getElementById('bgm');
+        const playPause = document.getElementById('play-pause');
+        const vinyl = document.getElementById('vinyl');
+        const progressLine = document.getElementById('progress-line');
+        const barContainer = document.getElementById('bar-container');
+
+        enterBtn.addEventListener('click', () => {
+            document.body.style.backgroundImage = "url('https://i.pinimg.com/736x/66/36/51/663651353ea440d4771a7ded2d5019f4.jpg')";
+            bgm.volume = volumeSlider.value;
+            bgm.play();
+            vinyl.style.animationPlayState = 'running';
+            
+            introScreen.style.opacity = '0';
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                profileScreen.style.display = 'flex';
+                void profileScreen.offsetWidth;
+                profileScreen.style.opacity = '1';
+            }, 500);
+        });
+
+        bgm.addEventListener('timeupdate', () => {
+            if (!isNaN(bgm.duration)) {
+                const pct = (bgm.currentTime / bgm.duration) * 100;
+                progressLine.style.width = pct + '%';
+            }
+        });
+
+        barContainer.addEventListener('click', (e) => {
+            const rect = barContainer.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            bgm.currentTime = pos * bgm.duration;
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            bgm.volume = e.target.value;
+        });
+
+        playPause.addEventListener('click', () => {
+            if (bgm.paused) {
+                bgm.play();
+                playPause.innerText = '⏸️';
+                vinyl.style.animationPlayState = 'running';
+            } else {
+                bgm.pause();
+                playPause.innerText = '▶️';
+                vinyl.style.animationPlayState = 'paused';
+            }
+        });
+    </script>
+</body>
+</html>
